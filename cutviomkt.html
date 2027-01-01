@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <meta name="description" content="CutVio makes it easy to split complete videos into 30, 60, or 90-second segments, ready to save and share.">
+  <title>CutVio — Video Segments Made Simple</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101522;
+      --panel: #192235;
+      --text: #f7f8fc;
+      --muted: #aeb8ca;
+      --accent: #ffb84d;
+      --accent2: #ff7a59;
+      --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(255,122,89,.16), transparent 35rem),
+        radial-gradient(ellipse at 5% 35%, rgba(255,184,77,.10), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 26px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-size: 1.15rem; font-weight: 800; letter-spacing: .02em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center;
+      border-radius: 12px; color: #171923; font-size: 19px; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      box-shadow: 0 8px 24px rgba(255,145,75,.25);
+    }
+    .hero { padding: 76px 0 88px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { margin: 16px 0 20px; font-size: clamp(2.7rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -.055em; }
+    h1 span { color: var(--accent); }
+    .lead { max-width: 590px; color: var(--muted); font-size: 1.16rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 13px; text-decoration: none; font-weight: 750; border: 1px solid var(--line); }
+    .button.primary { color: #171923; border: 0; background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+    .button.secondary { background: rgba(255,255,255,.04); }
+    .visual {
+      min-height: 360px; border: 1px solid var(--line); border-radius: 30px; padding: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      box-shadow: 0 30px 90px rgba(0,0,0,.25); display: flex; flex-direction: column; justify-content: center;
+      transform: rotate(1deg);
+    }
+    .screen { border-radius: 20px; background: #0e1420; padding: 22px; border: 1px solid rgba(255,255,255,.1); }
+    .screen-top { display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; margin-bottom: 22px; }
+    .timeline { height: 82px; border-radius: 12px; background: linear-gradient(110deg, #38465d, #222d40); position: relative; overflow: hidden; }
+    .timeline:before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 42px, rgba(255,255,255,.12) 43px 45px); }
+    .cut-line { position: absolute; top: 0; bottom: 0; left: 33.33%; width: 2px; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .segments { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin-top: 14px; }
+    .segment { padding: 12px 7px; text-align: center; border-radius: 10px; background: rgba(255,184,77,.11); border: 1px solid rgba(255,184,77,.28); color: #ffd18c; font-size: .83rem; font-weight: 800; }
+    .section { padding: 70px 0; border-top: 1px solid var(--line); }
+    .section h2 { margin: 0 0 12px; font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -.035em; }
+    .section-intro { color: var(--muted); max-width: 650px; margin: 0 0 30px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card { padding: 25px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line); }
+    .card .symbol { font-size: 1.6rem; margin-bottom: 13px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .duration { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
+    .duration span { padding: 12px 20px; border-radius: 13px; border: 1px solid rgba(255,184,77,.3); background: rgba(255,184,77,.08); color: #ffd18c; font-weight: 850; }
+    .closing { text-align: center; padding: 75px 25px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(135deg, rgba(255,184,77,.10), rgba(255,122,89,.07)); }
+    .closing p { color: var(--muted); max-width: 580px; margin: 12px auto 25px; }
+    footer { padding: 28px 0 38px; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 38px; padding: 48px 0 65px; }
+      .visual { min-height: 280px; }
+      .grid { grid-template-columns: 1fr; }
+      .section { padding: 55px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#" aria-label="CutVio home">
+      <span class="brand-mark">C</span>
+      <span>CutVio</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <div class="eyebrow">Your video. Your moments. Your format.</div>
+        <h1>Make every video <span>share-ready.</span></h1>
+        <p class="lead">
+          CutVio helps you split complete videos into shorter, timed segments.
+          Choose the duration that works for you, then save and share your clips with ease.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#how-it-works">Discover how it works</a>
+          <a class="button secondary" href="support.html">Get support</a>
+        </div>
+      </div>
+
+      <div class="visual" aria-label="Illustration of a video timeline divided into segments">
+        <div class="screen">
+          <div class="screen-top"><span>VIDEO TIMELINE</span><span>✦ CUTVIO</span></div>
+          <div class="timeline"><div class="cut-line"></div></div>
+          <div class="segments">
+            <div class="segment">30 SEC</div>
+            <div class="segment">60 SEC</div>
+            <div class="segment">90 SEC</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <div class="wrap">
+        <h2>Long videos, shorter segments.</h2>
+        <p class="section-intro">
+          Whether you are preparing a clip for a social platform or simply organizing
+          a long recording, CutVio makes timed video splitting straightforward.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="symbol">🎬</div>
+            <h3>Start with a complete video</h3>
+            <p>Select a video from your device and prepare it for splitting into shorter parts.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">⏱️</div>
+            <h3>Choose your segment length</h3>
+            <p>Select a 30, 60, or 90-second duration to divide your video into consistent segments.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">↗</div>
+            <h3>Save and share</h3>
+            <p>Keep the resulting clips on your device and share them using your preferred apps.</p>
+          </article>
+        </div>
+        <div class="duration" aria-label="Available segment durations">
+          <span>30 seconds</span><span>60 seconds</span><span>90 seconds</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="closing">
+          <div class="eyebrow">Simple video splitting</div>
+          <h2>More ways to share your moments.</h2>
+          <p>
+            CutVio gives you a simple way to turn a complete video into shorter
+            segments that are easier to share, one part at a time.
+          </p>
+          <a class="button primary" href="support.html">Need help? Visit support</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <span>© 2027 CutVio. All rights reserved.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
